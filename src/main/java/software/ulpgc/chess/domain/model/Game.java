@@ -8,27 +8,26 @@ public final class Game {
     private Board board;
     private Color turn;
     private final List<Move> moves;
+    private final ChessRules rules;
 
     public Game() {
         board = Board.initial();
         turn = Color.White;
         moves = new ArrayList<>();
+        rules = new ChessRules();
     }
 
     public void move(Move move) {
-        Piece piece = board.pieceAt(move.from());
+        Board updatedBoard = rules.apply(board, turn, moves, move);
 
-        if (piece == null) {
-            throw new IllegalArgumentException();
-        }
-
-        if (piece.color() != turn) {
-            throw new IllegalArgumentException();
-        }
-
-        board = board.move(move.from(), move.to());
+        board = updatedBoard;
         moves.add(move);
-        turn = turn == Color.White ? Color.Black : Color.White;
+
+        if (turn == Color.White) {
+            turn = Color.Black;
+        } else {
+            turn = Color.White;
+        }
     }
 
     public Board board() {
@@ -41,5 +40,21 @@ public final class Game {
 
     public List<Move> moves() {
         return List.copyOf(moves);
+    }
+
+    public List<Move> legalMoves() {
+        return rules.legalMoves(board, turn, moves);
+    }
+
+    public boolean isInCheck() {
+        return rules.isInCheck(board, turn);
+    }
+
+    public boolean isCheckmate() {
+        return rules.isCheckmate(board, turn, moves);
+    }
+
+    public boolean isStalemate() {
+        return rules.isStalemate(board, turn, moves);
     }
 }
