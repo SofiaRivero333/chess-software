@@ -26,8 +26,8 @@ public final class Board {
         return pieceAt(at(square));
     }
 
-    public Piece pieceAt(File file, Rank rank) {
-        return pieceAt(new Square(file, rank));
+    public Piece pieceAt(Column column, Row row) {
+        return pieceAt(new Square(column, row));
     }
 
     public Map<Square, Piece> pieces() {
@@ -76,8 +76,8 @@ public final class Board {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (obj == this) return true;
+        if (obj == null || obj.getClass() != getClass()) return false;
 
         Board other = (Board) obj;
         return pieces.equals(other.pieces);
@@ -87,5 +87,4 @@ public final class Board {
     public int hashCode() {
         return Objects.hash(pieces);
     }
-
 }
