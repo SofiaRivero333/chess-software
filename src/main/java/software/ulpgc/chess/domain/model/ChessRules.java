@@ -9,7 +9,6 @@ public final class ChessRules {
 
     public Board apply(Board board, Color turn, List<Move> history, Move move) {
         if (board == null || turn == null || history == null || move == null
-                || !isSquare(move.from()) || !isSquare(move.to())
                 || move.from().equals(move.to())) {
             throw new IllegalArgumentException();
         }
@@ -66,23 +65,13 @@ public final class ChessRules {
                         for (Piece promotion : Piece.values()) {
                             if (promotion.color() == turn
                                     && promotionPiece(promotion)) {
-                                addIfLegal(
-                                        result,
-                                        board,
-                                        turn,
-                                        history,
-                                        new Move(from, to, promotion)
-                                );
+                                addIfLegal(result, board, turn, history,
+                                        new Move(from, to, promotion));
                             }
                         }
                     } else {
-                        addIfLegal(
-                                result,
-                                board,
-                                turn,
-                                history,
-                                new Move(from, to)
-                        );
+                        addIfLegal(result, board, turn, history,
+                                new Move(from, to));
                     }
                 }
             }
@@ -112,38 +101,26 @@ public final class ChessRules {
                 && legalMoves(board, turn, history).isEmpty();
     }
 
-    private void addIfLegal(
-            List<Move> result,
-            Board board,
-            Color turn,
-            List<Move> history,
-            Move move
-    ) {
+    private void addIfLegal(List<Move> result, Board board, Color turn,
+                            List<Move> history, Move move) {
         if (isLegal(board, turn, history, move)) {
             result.add(move);
         }
     }
 
-    private boolean validMovement(
-            Board board,
-            List<Move> history,
-            Move move,
-            Piece piece
-    ) {
+    private boolean validMovement(Board board, List<Move> history,
+                                  Move move, Piece piece) {
         if (piece.isPawn()) {
             return validPawn(board, history, move, piece);
         }
 
         return attacksSquare(board, move.from(), move.to(), piece)
-                || (piece.isKing() && validCastle(board, history, move, piece));
+                || (piece.isKing()
+                && validCastle(board, history, move, piece));
     }
 
-    private boolean validPawn(
-            Board board,
-            List<Move> history,
-            Move move,
-            Piece pawn
-    ) {
+    private boolean validPawn(Board board, List<Move> history,
+                              Move move, Piece pawn) {
         int direction = direction(pawn.color());
         int initialRow = pawn.color() == Color.White ? 1 : 6;
 
@@ -153,15 +130,14 @@ public final class ChessRules {
         Piece destination = board.pieceAt(move.to());
 
         if (dx == 0 && destination == null) {
-            if (dy == direction) {
-                return true;
-            }
+            if (dy == direction) return true;
 
             return y(move.from()) == initialRow
                     && dy == 2 * direction
-                    && board.pieceAt(
-                    square(x(move.from()), y(move.from()) + direction)
-            ) == null;
+                    && board.pieceAt(square(
+                    x(move.from()),
+                    y(move.from()) + direction
+            )) == null;
         }
 
         return attacksSquare(board, move.from(), move.to(), pawn)
@@ -169,21 +145,15 @@ public final class ChessRules {
                 || validEnPassant(board, history, move, pawn));
     }
 
-    private boolean validEnPassant(
-            Board board,
-            List<Move> history,
-            Move move,
-            Piece pawn
-    ) {
+    private boolean validEnPassant(Board board, List<Move> history,
+                                   Move move, Piece pawn) {
         if (history.isEmpty() || board.pieceAt(move.to()) != null) {
             return false;
         }
 
         int requiredRow = pawn.color() == Color.White ? 4 : 3;
 
-        if (y(move.from()) != requiredRow) {
-            return false;
-        }
+        if (y(move.from()) != requiredRow) return false;
 
         Square capturedSquare = new Square(
                 move.to().column(),
@@ -192,13 +162,15 @@ public final class ChessRules {
 
         Piece capturedPawn = board.pieceAt(capturedSquare);
 
-        if (capturedPawn == null || !capturedPawn.isPawn()
+        if (capturedPawn == null
+                || !capturedPawn.isPawn()
                 || capturedPawn.color() == pawn.color()) {
             return false;
         }
 
         Move last = history.get(history.size() - 1);
-        int enemyInitialRow = capturedPawn.color() == Color.White ? 1 : 6;
+        int enemyInitialRow =
+                capturedPawn.color() == Color.White ? 1 : 6;
 
         return last.to().equals(capturedSquare)
                 && last.from().column() == last.to().column()
@@ -207,12 +179,8 @@ public final class ChessRules {
                 == 2 * direction(capturedPawn.color());
     }
 
-    private boolean validCastle(
-            Board board,
-            List<Move> history,
-            Move move,
-            Piece king
-    ) {
+    private boolean validCastle(Board board, List<Move> history,
+                                Move move, Piece king) {
         int row = king.color() == Color.White ? 0 : 7;
 
         if (!move.from().equals(square(4, row))
@@ -225,10 +193,12 @@ public final class ChessRules {
         Square rookSquare = square(rookColumn, row);
         Piece rook = board.pieceAt(rookSquare);
 
-        if (rook == null || !rook.isRook()
+        if (rook == null
+                || !rook.isRook()
                 || rook.color() != king.color()) {
             return false;
         }
+
 
         for (Move previous : history) {
             if (previous.from().equals(move.from())
@@ -243,13 +213,16 @@ public final class ChessRules {
             return false;
         }
 
-        Square crossing = square(x(move.to()) == 6 ? 5 : 3, row);
+        Square crossing = square(
+                x(move.to()) == 6 ? 5 : 3,
+                row
+        );
 
-        Map<Square, Piece> crossingPieces = new HashMap<>(board.pieces());
+        Map<Square, Piece> crossingPieces =
+                new HashMap<>(board.pieces());
+
         crossingPieces.remove(move.from());
-        crossingPieces.put(crossing, king);
-
-        return !isAttacked(
+        crossingPieces.put(crossing, king);return !isAttacked(
                 new Board(crossingPieces),
                 crossing,
                 opposite(king.color())
@@ -257,8 +230,8 @@ public final class ChessRules {
     }
 
     private boolean validPromotion(Piece piece, Move move) {
-        boolean reachesLastRow = piece.isPawn()
-                && (y(move.to()) == 0 || y(move.to()) == 7);
+        boolean reachesLastRow =
+                piece.isPawn() && (y(move.to()) == 0 || y(move.to()) == 7);
 
         if (!reachesLastRow) {
             return move.promotion() == null;
@@ -277,29 +250,38 @@ public final class ChessRules {
     }
 
     private Board applyMovement(Board board, Move move, Piece piece) {
-        Map<Square, Piece> updatedPieces = new HashMap<>(board.pieces());
+        Map<Square, Piece> updatedPieces =
+                new HashMap<>(board.pieces());
+
         updatedPieces.remove(move.from());
         if (piece.isPawn()
                 && move.from().column() != move.to().column()
                 && board.pieceAt(move.to()) == null) {
-            updatedPieces.remove(
-                    new Square(move.to().column(), move.from().row())
-            );
+            updatedPieces.remove(new Square(
+                    move.to().column(),
+                    move.from().row()
+            ));
         }
 
         if (piece.isKing()
                 && Math.abs(x(move.to()) - x(move.from())) == 2) {
             int row = y(move.from());
 
-            Square rookFrom = square(x(move.to()) == 6 ? 7 : 0, row);
-            Square rookTo = square(x(move.to()) == 6 ? 5 : 3, row);
+            Square rookFrom = square(
+                    x(move.to()) == 6 ? 7 : 0,
+                    row
+            );
+
+            Square rookTo = square(
+                    x(move.to()) == 6 ? 5 : 3,
+                    row
+            );
 
             updatedPieces.put(rookTo, updatedPieces.remove(rookFrom));
         }
 
-        Piece movedPiece = move.promotion() == null
-                ? piece
-                : move.promotion();
+        Piece movedPiece =
+                move.promotion() == null ? piece : move.promotion();
 
         updatedPieces.put(move.to(), movedPiece);
 
@@ -319,18 +301,12 @@ public final class ChessRules {
         return false;
     }
 
-    private boolean attacksSquare(
-            Board board,
-            Square from,
-            Square to,
-            Piece piece
-    ) {
+    private boolean attacksSquare(Board board, Square from,
+                                  Square to, Piece piece) {
         int columns = Math.abs(x(to) - x(from));
         int rows = Math.abs(y(to) - y(from));
 
-        if (columns == 0 && rows == 0) {
-            return false;
-        }
+        if (columns == 0 && rows == 0) return false;
 
         if (piece.isPawn()) {
             return columns == 1
@@ -349,9 +325,10 @@ public final class ChessRules {
         boolean straight = columns == 0 || rows == 0;
         boolean diagonal = columns == rows;
 
-        boolean allowedDirection = (piece.isBishop() && diagonal)
-                || (piece.isRook() && straight)
-                || (piece.isQueen() && (straight || diagonal));
+        boolean allowedDirection =
+                (piece.isBishop() && diagonal)
+                        || (piece.isRook() && straight)
+                        || (piece.isQueen() && (straight || diagonal));
 
         return allowedDirection && clearPath(board, from, to);
     }
@@ -373,12 +350,6 @@ public final class ChessRules {
         }
 
         return true;
-    }
-
-    private boolean isSquare(Square square) {
-        return square != null
-                && square.column() != null
-                && square.row() != null;
     }
 
     private int x(Square square) {
@@ -403,7 +374,4 @@ public final class ChessRules {
     private Color opposite(Color color) {
         return color == Color.White ? Color.Black : Color.White;
     }
-
-
-
 }
