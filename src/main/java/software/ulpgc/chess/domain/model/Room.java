@@ -32,20 +32,34 @@ public final class Room {
     }
 
     public void move(User user, Move move) {
-        if (!isReady())
-            throw new IllegalStateException("Falta el segundo jugador");
-        if (colorOf(user) != game.turn())
+        if (playerColor(user) != game.turn())
             throw new IllegalStateException("No es el turno del jugador");
-
         game.move(move);
     }
 
-    private Color colorOf(User user) {
+    public void resign(User user) {
+        game.resign(playerColor(user));
+    }
+
+    public void offerDraw(User user) {
+        game.offerDraw(playerColor(user));
+    }
+
+    public void acceptDraw(User user) {
+        game.acceptDraw(playerColor(user));
+    }
+
+    public void rejectDraw(User user) {
+        game.rejectDraw(playerColor(user));
+    }
+
+    private Color playerColor(User user) {
+        if (!isReady())
+            throw new IllegalStateException("Falta el segundo jugador");
         if (user == null)
             throw new IllegalArgumentException("Jugador obligatorio");
         if (white.id().equals(user.id())) return Color.White;
-        if (black != null && black.id().equals(user.id())) return Color.Black;
-
+        if (black.id().equals(user.id())) return Color.Black;
         throw new IllegalArgumentException("El jugador no pertenece a la sala");
     }
 
@@ -75,6 +89,22 @@ public final class Room {
 
     public List<Move> moves() {
         return game.moves();
+    }
+
+    public GameStatus status() {
+        return game.status();
+    }
+
+    public GameEndReason endReason() {
+        return game.endReason();
+    }
+
+    public Color drawOfferedBy() {
+        return game.drawOfferedBy();
+    }
+
+    public boolean isFinished() {
+        return game.isFinished();
     }
 
     public boolean isCheckmate() {
