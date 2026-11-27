@@ -1,0 +1,23 @@
+package software.ulpgc.chess.adapter.out;
+
+import software.ulpgc.chess.application.port.out.RoomRepository;
+import software.ulpgc.chess.domain.model.Room;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+
+public final class InMemoryRoomRepository implements RoomRepository {
+
+    private final Map<String, Room> rooms = new HashMap<>();
+
+    @Override
+    public Optional<Room> findByCode(String code) {
+        return Optional.ofNullable(rooms.get(code));
+    }
+
+    @Override
+    public void save(Room room) {
+        rooms.put(room.code(), room);
+    }
+}
