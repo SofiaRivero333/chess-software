@@ -26,9 +26,7 @@ final class MovementRules {
             int direction = piece.color() == Color.White ? 1 : -1;
             return columns == 1 && dy == direction;
         }
-        if (piece.isKnight()) {
-            return (columns == 1 && rows == 2) || (columns == 2 && rows == 1);
-        }
+        if (piece.isKnight()) {return (columns == 1 && rows == 2) || (columns == 2 && rows == 1);}
         if (piece.isKing()) return columns <= 1 && rows <= 1;
 
         boolean straight = columns == 0 || rows == 0;
