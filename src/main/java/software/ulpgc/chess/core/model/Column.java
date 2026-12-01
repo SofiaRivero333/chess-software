@@ -1,4 +1,4 @@
-package software.ulpgc.chess.domain.model;
+package software.ulpgc.chess.core.model;
 
 public enum Column {
     A('a'), B('b'), C('c'), D('d'),

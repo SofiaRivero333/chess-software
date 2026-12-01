@@ -2,7 +2,7 @@ package software.ulpgc.chess.application.service;
 
 import software.ulpgc.chess.application.port.in.MakeMoveUseCase;
 import software.ulpgc.chess.application.port.out.RoomRepository;
-import software.ulpgc.chess.domain.model.Move;
+import software.ulpgc.chess.core.model.Move;
 import software.ulpgc.chess.domain.model.Room;
 import software.ulpgc.chess.domain.model.User;
 

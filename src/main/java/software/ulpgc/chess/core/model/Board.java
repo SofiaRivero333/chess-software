@@ -1,10 +1,10 @@
-package software.ulpgc.chess.domain.model;
+package software.ulpgc.chess.core.model;
 
 import java.util.Map;
 import java.util.Objects;
 
-import static software.ulpgc.chess.domain.model.Piece.*;
-import static software.ulpgc.chess.domain.model.Square.at;
+import static software.ulpgc.chess.core.model.Piece.*;
+import static software.ulpgc.chess.core.model.Square.at;
 
 public final class Board {
 

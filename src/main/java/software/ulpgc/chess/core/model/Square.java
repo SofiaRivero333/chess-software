@@ -1,4 +1,4 @@
-package software.ulpgc.chess.domain.model;
+package software.ulpgc.chess.core.model;
 
 public record Square(Column column, Row row) {
 

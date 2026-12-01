@@ -1,6 +1,6 @@
 package software.ulpgc.chess.application.port.in;
 
-import software.ulpgc.chess.domain.model.Move;
+import software.ulpgc.chess.core.model.Move;
 import software.ulpgc.chess.domain.model.User;
 
 public interface MakeMoveUseCase {

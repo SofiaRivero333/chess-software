@@ -1,4 +1,6 @@
-package software.ulpgc.chess.domain.model;
+package software.ulpgc.chess.core.domain;
+
+import software.ulpgc.chess.core.model.*;
 
 import java.util.ArrayList;
 import java.util.List;

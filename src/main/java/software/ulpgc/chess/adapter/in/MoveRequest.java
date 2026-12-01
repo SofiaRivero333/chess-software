@@ -1,8 +1,8 @@
 package software.ulpgc.chess.adapter.in;
 
-import software.ulpgc.chess.domain.model.Move;
-import software.ulpgc.chess.domain.model.Piece;
-import software.ulpgc.chess.domain.model.Square;
+import software.ulpgc.chess.core.model.Move;
+import software.ulpgc.chess.core.model.Piece;
+import software.ulpgc.chess.core.model.Square;
 
 public record MoveRequest(String from, String to, Piece promotion) {
 

@@ -1,5 +1,8 @@
 package software.ulpgc.chess.domain.model;
 
+import software.ulpgc.chess.core.domain.Game;
+import software.ulpgc.chess.core.model.*;
+
 import java.util.List;
 
 public final class Room {

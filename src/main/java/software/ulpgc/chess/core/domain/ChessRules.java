@@ -1,4 +1,6 @@
-package software.ulpgc.chess.domain.model;
+package software.ulpgc.chess.core.domain;
+
+import software.ulpgc.chess.core.model.*;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -16,6 +18,7 @@ public final class ChessRules {
 
         Piece piece = board.pieceAt(move.from());
         Piece destination = board.pieceAt(move.to());
+
 
         if (piece == null || piece.color() != turn) {
             throw new IllegalArgumentException();
