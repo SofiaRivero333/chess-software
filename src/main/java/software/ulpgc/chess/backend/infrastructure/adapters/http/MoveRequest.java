@@ -1,4 +1,4 @@
-package software.ulpgc.chess.adapter.in;
+package software.ulpgc.chess.backend.infrastructure.adapters.http;
 
 import software.ulpgc.chess.core.model.Move;
 import software.ulpgc.chess.core.model.Piece;

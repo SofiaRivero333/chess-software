@@ -1,4 +1,4 @@
-package software.ulpgc.chess.domain.model;
+package software.ulpgc.chess.backend.architecture.model;
 
 public record User(String id, String name) {
 

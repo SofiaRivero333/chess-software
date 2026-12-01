@@ -1,4 +1,4 @@
-package software.ulpgc.chess.domain.model;
+package software.ulpgc.chess.backend.architecture.model;
 
 import software.ulpgc.chess.core.domain.Game;
 import software.ulpgc.chess.core.model.*;

@@ -1,10 +1,10 @@
-package software.ulpgc.chess.application.service;
+package software.ulpgc.chess.backend.architecture.usecases;
 
-import software.ulpgc.chess.application.port.in.MakeMoveUseCase;
-import software.ulpgc.chess.application.port.out.RoomRepository;
+import software.ulpgc.chess.backend.architecture.ports.out.RoomRepository;
+import software.ulpgc.chess.backend.architecture.ports.in.MakeMoveUseCase;
 import software.ulpgc.chess.core.model.Move;
-import software.ulpgc.chess.domain.model.Room;
-import software.ulpgc.chess.domain.model.User;
+import software.ulpgc.chess.backend.architecture.model.Room;
+import software.ulpgc.chess.backend.architecture.model.User;
 
 public final class MakeMoveService implements MakeMoveUseCase {
 

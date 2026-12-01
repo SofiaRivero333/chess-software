@@ -1,9 +1,9 @@
-package software.ulpgc.chess.application.service;
+package software.ulpgc.chess.backend.architecture.usecases;
 
-import software.ulpgc.chess.application.port.in.JoinRoomUseCase;
-import software.ulpgc.chess.application.port.out.RoomRepository;
-import software.ulpgc.chess.domain.model.Room;
-import software.ulpgc.chess.domain.model.User;
+import software.ulpgc.chess.backend.architecture.model.Room;
+import software.ulpgc.chess.backend.architecture.model.User;
+import software.ulpgc.chess.backend.architecture.ports.in.JoinRoomUseCase;
+import software.ulpgc.chess.backend.architecture.ports.out.RoomRepository;
 
 public final class JoinRoomService implements JoinRoomUseCase {
 

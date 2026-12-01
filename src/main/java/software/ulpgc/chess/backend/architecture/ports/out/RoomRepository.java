@@ -1,6 +1,6 @@
-package software.ulpgc.chess.application.port.out;
+package software.ulpgc.chess.backend.architecture.ports.out;
 
-import software.ulpgc.chess.domain.model.Room;
+import software.ulpgc.chess.backend.architecture.model.Room;
 
 import java.util.Optional;
 

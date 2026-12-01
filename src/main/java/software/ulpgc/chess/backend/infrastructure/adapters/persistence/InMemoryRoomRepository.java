@@ -1,7 +1,7 @@
-package software.ulpgc.chess.adapter.out;
+package software.ulpgc.chess.backend.infrastructure.adapters.persistence;
 
-import software.ulpgc.chess.application.port.out.RoomRepository;
-import software.ulpgc.chess.domain.model.Room;
+import software.ulpgc.chess.backend.architecture.model.Room;
+import software.ulpgc.chess.backend.architecture.ports.out.RoomRepository;
 
 import java.util.HashMap;
 import java.util.Map;
