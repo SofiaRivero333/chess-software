@@ -21,15 +21,6 @@ public final class Board {
     public Piece pieceAt(Square square) {
         return pieces.get(square);
     }
-
-    public Piece pieceAt(String square) {
-        return pieceAt(at(square));
-    }
-
-    public Piece pieceAt(Column column, Row row) {
-        return pieceAt(new Square(column, row));
-    }
-
     public Map<Square, Piece> pieces() {
         return pieces;
     }

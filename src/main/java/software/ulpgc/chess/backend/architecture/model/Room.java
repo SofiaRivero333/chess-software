@@ -14,7 +14,7 @@ public final class Room {
 
     private Room(String code, User white) {
         if (code == null || code.isBlank() || white == null)
-            throw new IllegalArgumentException("Datos de sala incompletos");
+            throw new IllegalArgumentException();
 
         this.code = code;
         this.white = white;
@@ -27,16 +27,16 @@ public final class Room {
 
     public void join(User user) {
         if (user == null || white.id().equals(user.id()))
-            throw new IllegalArgumentException("Jugador no válido");
+            throw new IllegalArgumentException();
         if (black != null)
-            throw new IllegalStateException("La sala está completa");
+            throw new IllegalStateException();
 
         black = user;
     }
 
     public void move(User user, Move move) {
         if (playerColor(user) != game.turn())
-            throw new IllegalStateException("No es el turno del jugador");
+            throw new IllegalStateException();
         game.move(move);
     }
 
@@ -58,12 +58,12 @@ public final class Room {
 
     private Color playerColor(User user) {
         if (!isReady())
-            throw new IllegalStateException("Falta el segundo jugador");
+            throw new IllegalStateException();
         if (user == null)
-            throw new IllegalArgumentException("Jugador obligatorio");
+            throw new IllegalArgumentException();
         if (white.id().equals(user.id())) return Color.White;
         if (black.id().equals(user.id())) return Color.Black;
-        throw new IllegalArgumentException("El jugador no pertenece a la sala");
+        throw new IllegalArgumentException();
     }
 
     public String code() {
@@ -110,11 +110,4 @@ public final class Room {
         return game.isFinished();
     }
 
-    public boolean isCheckmate() {
-        return game.isCheckmate();
-    }
-
-    public boolean isStalemate() {
-        return game.isStalemate();
-    }
 }

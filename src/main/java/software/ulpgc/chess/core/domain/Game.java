@@ -1,35 +1,29 @@
 package software.ulpgc.chess.core.domain;
 
-import software.ulpgc.chess.core.model.*;
+import software.ulpgc.chess.core.model.Board;
+import software.ulpgc.chess.core.model.Color;
+import software.ulpgc.chess.core.model.GameEndReason;
+import software.ulpgc.chess.core.model.GameStatus;
+import software.ulpgc.chess.core.model.Move;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public final class Game {
 
-    private Board board;
-    private Color turn;
-    private final List<Move> moves;
-    private final ChessRules rules;
-    private GameStatus status;
-    private GameEndReason endReason;
+    private Board board = Board.initial();
+    private Color turn = Color.White;
+    private final List<Move> moves = new ArrayList<>();
+    private final ChessRules rules = new ChessRules();
+    private GameStatus status = GameStatus.InProgress;
+    private GameEndReason endReason = GameEndReason.None;
     private Color drawOfferedBy;
-
-    public Game() {
-        board = Board.initial();
-        turn = Color.White;
-        moves = new ArrayList<>();
-        rules = new ChessRules();
-        status = GameStatus.InProgress;
-        endReason = GameEndReason.None;
-    }
 
     public void move(Move move) {
         requireInProgress();
         Color movingPlayer = turn;
         board = rules.apply(board, turn, moves, move);
         moves.add(move);
-
         turn = turn.opposite();
 
         if (drawOfferedBy != null && drawOfferedBy != movingPlayer) {
@@ -41,9 +35,9 @@ public final class Game {
     public void offerDraw(Color player) {
         requireInProgress();
         requirePlayer(player);
-        if (moves.size() < 2 || drawOfferedBy != null)
+        if (moves.size() < 2 || drawOfferedBy != null) {
             throw new IllegalStateException();
-
+        }
         drawOfferedBy = player;
     }
 
@@ -96,56 +90,22 @@ public final class Game {
     private void requireOpponentOffer(Color player) {
         requireInProgress();
         requirePlayer(player);
-        if (drawOfferedBy == null || drawOfferedBy == player)
+        if (drawOfferedBy == null || drawOfferedBy == player) {
             throw new IllegalStateException();
+        }
     }
 
     private GameStatus winningStatus(Color color) {
-        return color == Color.White ? GameStatus.WhiteWon : GameStatus.BlackWon;
+        return color == Color.White
+                ? GameStatus.WhiteWon
+                : GameStatus.BlackWon;
     }
 
-    public Board board() {
-        return board;
-    }
-
-    public Color turn() {
-        return turn;
-    }
-
-    public List<Move> moves() {
-        return List.copyOf(moves);
-    }
-
-    public List<Move> legalMoves() {
-        if (isFinished()) return List.of();
-        return rules.legalMoves(board, turn, moves);
-    }
-
-    public boolean isInCheck() {
-        return rules.isInCheck(board, turn);
-    }
-
-    public boolean isCheckmate() {
-        return endReason == GameEndReason.Checkmate;
-    }
-
-    public boolean isStalemate() {
-        return endReason == GameEndReason.Stalemate;
-    }
-
-    public GameStatus status() {
-        return status;
-    }
-
-    public GameEndReason endReason() {
-        return endReason;
-    }
-
-    public Color drawOfferedBy() {
-        return drawOfferedBy;
-    }
-
-    public boolean isFinished() {
-        return status != GameStatus.InProgress;
-    }
+    public Board board() { return board; }
+    public Color turn() { return turn; }
+    public List<Move> moves() { return List.copyOf(moves); }
+    public GameStatus status() { return status; }
+    public GameEndReason endReason() { return endReason; }
+    public Color drawOfferedBy() { return drawOfferedBy; }
+    public boolean isFinished() { return status != GameStatus.InProgress; }
 }
