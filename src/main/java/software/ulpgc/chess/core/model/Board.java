@@ -78,7 +78,6 @@ public final class Board {
     public boolean equals(Object obj) {
         if (obj == this) return true;
         if (obj == null || obj.getClass() != getClass()) return false;
-
         Board other = (Board) obj;
         return pieces.equals(other.pieces);
     }
