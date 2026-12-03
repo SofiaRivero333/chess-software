@@ -41,6 +41,66 @@ Accept: application/json
   }
 }
 
+### Mover e7 a e5
+POST http://127.0.0.1:8080/rooms/{{roomCode}}/moves
+Content-Type: application/json
+Accept: application/json
+
+{
+  "user": {
+    "id": "{{blackId}}",
+    "name": "Segundo jugador de prueba"
+  },
+  "move": {
+    "from": "e7",
+    "to": "e5"
+  }
+}
+
 ### Consultar la sala
 GET http://127.0.0.1:8080/rooms/{{roomCode}}
 Accept: application/json
+
+# Para tablas: crear, entrar, mover blancas, mover negras, ofrecer y aceptar.
+# Para comprobar el rechazo: ofrecer, rechazar, volver a ofrecer y aceptar.
+# Para rendicion: crear otra sala, entrar y rendirse.
+
+### Ofrecer tablas con blancas
+POST http://127.0.0.1:8080/rooms/{{roomCode}}/draw/offer
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "{{whiteId}}",
+  "name": "Jugador de prueba"
+}
+
+### Rechazar tablas con negras
+POST http://127.0.0.1:8080/rooms/{{roomCode}}/draw/reject
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "{{blackId}}",
+  "name": "Segundo jugador de prueba"
+}
+
+### Aceptar tablas con negras
+POST http://127.0.0.1:8080/rooms/{{roomCode}}/draw/accept
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "{{blackId}}",
+  "name": "Segundo jugador de prueba"
+}
+
+### Rendirse con blancas
+POST http://127.0.0.1:8080/rooms/{{roomCode}}/resign
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "{{whiteId}}",
+  "name": "Jugador de prueba"
+}
