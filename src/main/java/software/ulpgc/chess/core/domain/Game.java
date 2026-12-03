@@ -19,6 +19,36 @@ public final class Game {
     private GameEndReason endReason = GameEndReason.None;
     private Color drawOfferedBy;
 
+    public static Game restore(List<Move> moves, GameStatus status,
+                               GameEndReason endReason, Color drawOfferedBy) {
+        Game game = new Game();
+        for (Move move : moves) game.move(move);
+
+        if (status == null || endReason == null || !game.canRestore(status, endReason)) {
+            throw new IllegalArgumentException("Estado de partida no válido");
+        }
+        game.status = status;
+        game.endReason = endReason;
+        if (drawOfferedBy != null) game.offerDraw(drawOfferedBy);
+        return game;
+    }
+
+    private boolean canRestore(GameStatus result, GameEndReason reason) {
+        if (isFinished()) return status == result && endReason == reason;
+
+        return switch (reason) {
+            case None -> result == GameStatus.InProgress;
+            case Agreement -> result == GameStatus.Draw && moves.size() >= 2;
+            case Resignation ->
+                    result == GameStatus.WhiteWon && rules.hasMatingMaterial(board, Color.White)
+                            || result == GameStatus.BlackWon && rules.hasMatingMaterial(board, Color.Black);
+            case InsufficientMaterial -> result == GameStatus.Draw
+                    && (!rules.hasMatingMaterial(board, Color.White)
+                    || !rules.hasMatingMaterial(board, Color.Black));
+            case Checkmate, Stalemate -> false;
+        };
+    }
+
     public void move(Move move) {
         requireInProgress();
         Color movingPlayer = turn;
@@ -96,9 +126,7 @@ public final class Game {
     }
 
     private GameStatus winningStatus(Color color) {
-        return color == Color.White
-                ? GameStatus.WhiteWon
-                : GameStatus.BlackWon;
+        return color == Color.White ? GameStatus.WhiteWon : GameStatus.BlackWon;
     }
 
     public Board board() { return board; }

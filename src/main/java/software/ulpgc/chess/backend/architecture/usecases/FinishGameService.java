@@ -36,8 +36,10 @@ public final class FinishGameService implements FinishGameUseCase {
     }
 
     private void updateRoom(String code, User user, BiConsumer<Room, User> action) {
-        Room room = repository.findByCode(code).orElseThrow();
-        action.accept(room, user);
-        repository.save(room);
+        synchronized (repository) {
+            Room room = repository.findByCode(code).orElseThrow();
+            action.accept(room, user);
+            repository.save(room);
+        }
     }
 }

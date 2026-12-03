@@ -46,6 +46,11 @@ POST http://127.0.0.1:8080/rooms/{{roomCode}}/moves
 Content-Type: application/json
 Accept: application/json
 
+### Comprobar la partida guardada
+GET http://127.0.0.1:8080/rooms/4cb71298-96a7-4d97-b4a7-721d10578bb3
+Accept: application/json### Comprobar la partida guardada
+
+
 {
   "user": {
     "id": "{{blackId}}",

@@ -17,12 +17,14 @@ import software.ulpgc.chess.backend.infrastructure.adapters.http.FinishGameHandl
 import software.ulpgc.chess.backend.infrastructure.adapters.http.GetRoomHandler;
 import software.ulpgc.chess.backend.infrastructure.adapters.http.JoinRoomHandler;
 import software.ulpgc.chess.backend.infrastructure.adapters.http.MakeMoveHandler;
-import software.ulpgc.chess.backend.infrastructure.adapters.persistence.InMemoryRoomRepository;
+import software.ulpgc.chess.backend.infrastructure.adapters.persistence.FileRoomRepository;
+
+import java.nio.file.Path;
 
 public final class BackendMain {
 
     public static void main(String[] args) {
-        RoomRepository repository = new InMemoryRoomRepository();
+        RoomRepository repository = new FileRoomRepository(Path.of("data", "rooms"));
         CreateRoomUseCase createRoom = new CreateRoomService(repository);
         GetRoomUseCase getRoom = new GetRoomService(repository);
         JoinRoomUseCase joinRoom = new JoinRoomService(repository);

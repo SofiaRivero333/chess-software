@@ -15,9 +15,10 @@ public final class JoinRoomService implements JoinRoomUseCase {
 
     @Override
     public void joinRoom(String roomCode, User user) {
-        Room room = repository.findByCode(roomCode).orElseThrow();
-        room.join(user);
-
-        repository.save(room);
+        synchronized (repository) {
+            Room room = repository.findByCode(roomCode).orElseThrow();
+            room.join(user);
+            repository.save(room);
+        }
     }
 }
