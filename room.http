@@ -1,0 +1,27 @@
+### Crear una sala
+POST http://127.0.0.1:8080/rooms
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "{{$uuid}}",
+  "name": "Jugador de prueba"
+}
+
+> {%
+    client.global.set("roomCode", response.body.code);
+%}
+
+### Entrar como segundo jugador
+POST http://127.0.0.1:8080/rooms/{{roomCode}}/join
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "{{$uuid}}",
+  "name": "Segundo jugador de prueba"
+}
+
+### Consultar la sala
+GET http://127.0.0.1:8080/rooms/{{roomCode}}
+Accept: application/json
