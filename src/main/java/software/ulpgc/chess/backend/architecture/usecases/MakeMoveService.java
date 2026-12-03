@@ -16,8 +16,7 @@ public final class MakeMoveService implements MakeMoveUseCase {
 
     @Override
     public void makeMove(String roomCode, User user, Move move) {
-        Room room = repository.findByCode(roomCode)
-                .orElseThrow(IllegalArgumentException::new);
+        Room room = repository.findByCode(roomCode).orElseThrow();
 
         room.move(user, move);
 

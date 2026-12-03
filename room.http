@@ -1,10 +1,13 @@
+@whiteId = jugador-blancas-prueba
+@blackId = jugador-negras-prueba
+
 ### Crear una sala
 POST http://127.0.0.1:8080/rooms
 Content-Type: application/json
 Accept: application/json
 
 {
-  "id": "{{$uuid}}",
+  "id": "{{whiteId}}",
   "name": "Jugador de prueba"
 }
 
@@ -18,8 +21,24 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "id": "{{$uuid}}",
+  "id": "{{blackId}}",
   "name": "Segundo jugador de prueba"
+}
+
+### Mover e2 a e4
+POST http://127.0.0.1:8080/rooms/{{roomCode}}/moves
+Content-Type: application/json
+Accept: application/json
+
+{
+  "user": {
+    "id": "{{whiteId}}",
+    "name": "Jugador de prueba"
+  },
+  "move": {
+    "from": "e2",
+    "to": "e4"
+  }
 }
 
 ### Consultar la sala
