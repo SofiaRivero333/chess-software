@@ -106,8 +106,4 @@ public final class Room {
         return game.drawOfferedBy();
     }
 
-    public boolean isFinished() {
-        return game.isFinished();
-    }
-
 }
