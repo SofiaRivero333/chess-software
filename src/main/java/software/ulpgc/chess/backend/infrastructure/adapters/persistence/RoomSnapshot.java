@@ -17,7 +17,8 @@ record RoomSnapshot(
         List<Move> moves,
         GameStatus status,
         GameEndReason endReason,
-        Color drawOfferedBy
+        Color drawOfferedBy,
+        Color botColor
 ) {
 
     RoomSnapshot {
@@ -27,12 +28,12 @@ record RoomSnapshot(
     static RoomSnapshot from(Room room) {
         return new RoomSnapshot(
                 room.code(), room.white(), room.black(), room.moves(),
-                room.status(), room.endReason(), room.drawOfferedBy()
+                room.status(), room.endReason(), room.drawOfferedBy(), room.botColor()
         );
     }
 
     Room toRoom() {
         Game game = Game.restore(moves, status, endReason, drawOfferedBy);
-        return Room.restore(code, white, black, game);
+        return Room.restore(code, white, black, game, botColor);
     }
 }

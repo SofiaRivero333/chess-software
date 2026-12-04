@@ -15,25 +15,41 @@ public final class Room {
     private final User white;
     private User black;
     private final Game game;
+    private final Color botColor;
 
-    private Room(String code, User white, Game game) {
+    private Room(String code, User white, Game game, Color botColor) {
         if (code == null || code.isBlank() || white == null || game == null)
             throw new IllegalArgumentException("Datos de sala incompletos");
 
         this.code = code;
         this.white = white;
         this.game = game;
+        this.botColor = botColor;
     }
 
     public static Room create(String code, User creator) {
-        return new Room(code, creator, new Game());
+        return new Room(code, creator, new Game(), null);
+    }
+
+    public static Room createWithBot(String code, User creator, User bot, Color playerColor) {
+        if (playerColor == null) throw new IllegalArgumentException("Color obligatorio");
+
+        User white = playerColor == Color.White ? creator : bot;
+        User black = playerColor == Color.Black ? creator : bot;
+        Room room = new Room(code, white, new Game(), playerColor.opposite());
+        room.join(black);
+        return room;
     }
 
     public static Room restore(String code, User white, User black, Game game) {
-        Room room = new Room(code, white, game);
+        return restore(code, white, black, game, null);
+    }
+
+    public static Room restore(String code, User white, User black, Game game, Color botColor) {
+        Room room = new Room(code, white, game, botColor);
         if (black != null) {
             room.join(black);
-        } else if (!game.moves().isEmpty() || game.isFinished()) {
+        } else if (botColor != null || !game.moves().isEmpty() || game.isFinished()) {
             throw new IllegalArgumentException("La partida necesita dos jugadores");
         }
         return room;
@@ -92,6 +108,10 @@ public final class Room {
         return black;
     }
 
+    public Color botColor() {
+        return botColor;
+    }
+
     public boolean isReady() {
         return black != null;
     }
@@ -123,6 +143,4 @@ public final class Room {
     public boolean isFinished() {
         return game.isFinished();
     }
-
-
 }
