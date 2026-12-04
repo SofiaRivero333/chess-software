@@ -11,20 +11,21 @@ import java.util.UUID;
 public final class CreateBotRoomService implements CreateBotRoomUseCase {
 
     private final RoomRepository repository;
+    private final BotTurnService botTurns;
 
-    public CreateBotRoomService(RoomRepository repository) {
+    public CreateBotRoomService(RoomRepository repository, BotTurnService botTurns) {
         this.repository = repository;
+        this.botTurns = botTurns;
     }
 
     @Override
     public String createBotRoom(User creator, Color playerColor) {
         User bot = new User(UUID.randomUUID().toString(), "Stockfish");
-
         Room room = Room.createWithBot(
                 UUID.randomUUID().toString(), creator, bot, playerColor
         );
-
         repository.save(room);
+        botTurns.startIfNeeded(room.code());
         return room.code();
     }
 }

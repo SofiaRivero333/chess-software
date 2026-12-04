@@ -1,5 +1,6 @@
 @whiteId = jugador-blancas-prueba
 @blackId = jugador-negras-prueba
+@botPlayerId = jugador-contra-bot-prueba
 
 ### Crear una sala
 POST http://127.0.0.1:8080/rooms
@@ -45,11 +46,6 @@ Accept: application/json
 POST http://127.0.0.1:8080/rooms/{{roomCode}}/moves
 Content-Type: application/json
 Accept: application/json
-
-### Comprobar la partida guardada
-GET http://127.0.0.1:8080/rooms/4cb71298-96a7-4d97-b4a7-721d10578bb3
-Accept: application/json### Comprobar la partida guardada
-
 
 {
   "user": {
@@ -109,3 +105,95 @@ Accept: application/json
   "id": "{{whiteId}}",
   "name": "Jugador de prueba"
 }
+
+
+
+
+### Crear sala contra Stockfish con blancas
+POST http://127.0.0.1:8080/rooms/bot
+Content-Type: application/json
+Accept: application/json
+
+{
+  "user": {
+    "id": "{{botPlayerId}}",
+    "name": "Jugador de prueba"
+  },
+  "playerColor": "White"
+}
+
+> {%
+    client.global.set("botRoomCode", response.body.code);
+%}
+
+### Mover blancas contra Stockfish
+POST http://127.0.0.1:8080/rooms/{{botRoomCode}}/moves
+Content-Type: application/json
+Accept: application/json
+
+{
+  "user": {
+    "id": "{{botPlayerId}}",
+    "name": "Jugador de prueba"
+  },
+  "move": {
+    "from": "e2",
+    "to": "e4"
+  }
+}
+
+### Esperar o reintentar la respuesta de Stockfish
+POST http://127.0.0.1:8080/rooms/{{botRoomCode}}/bot-turn
+Accept: application/json
+
+### Consultar la sala contra Stockfish
+GET http://127.0.0.1:8080/rooms/{{botRoomCode}}
+Accept: application/json
+
+# Stockfish con negras humanas: crear, esperar la apertura y consultar.
+# Después se puede mover e7-e5, esperar la respuesta y volver a consultar.
+
+### Crear sala contra Stockfish con negras
+POST http://127.0.0.1:8080/rooms/bot
+Content-Type: application/json
+Accept: application/json
+
+{
+  "user": {
+    "id": "{{botPlayerId}}",
+    "name": "Jugador de prueba"
+  },
+  "playerColor": "Black"
+}
+
+> {%
+    client.global.set("botBlackRoomCode", response.body.code);
+%}
+
+### Esperar la apertura de Stockfish
+POST http://127.0.0.1:8080/rooms/{{botBlackRoomCode}}/bot-turn
+Accept: application/json
+
+### Consultar la sala jugando con negras
+GET http://127.0.0.1:8080/rooms/{{botBlackRoomCode}}
+Accept: application/json
+
+### Mover negras contra Stockfish
+POST http://127.0.0.1:8080/rooms/{{botBlackRoomCode}}/moves
+Content-Type: application/json
+Accept: application/json
+
+{
+  "user": {
+    "id": "{{botPlayerId}}",
+    "name": "Jugador de prueba"
+  },
+  "move": {
+    "from": "e7",
+    "to": "e5"
+  }
+}
+
+### Esperar la respuesta de Stockfish jugando con negras
+POST http://127.0.0.1:8080/rooms/{{botBlackRoomCode}}/bot-turn
+Accept: application/json

@@ -70,6 +70,12 @@ public final class Room {
         game.move(move);
     }
 
+    public void moveBot(Move move) {
+        if (botColor == null || game.turn() != botColor)
+            throw new IllegalStateException("No es el turno del bot");
+        game.move(move);
+    }
+
     public void resign(User user) {
         game.resign(playerColor(user));
     }
@@ -91,9 +97,14 @@ public final class Room {
             throw new IllegalStateException("Falta el segundo jugador");
         if (user == null)
             throw new IllegalArgumentException("Jugador obligatorio");
-        if (white.id().equals(user.id())) return Color.White;
-        if (black.id().equals(user.id())) return Color.Black;
-        throw new IllegalArgumentException("El jugador no pertenece a la sala");
+        Color color;
+        if (white.id().equals(user.id())) color = Color.White;
+        else if (black.id().equals(user.id())) color = Color.Black;
+        else throw new IllegalArgumentException("El jugador no pertenece a la sala");
+
+        if (color == botColor)
+            throw new IllegalArgumentException("El bot juega automáticamente");
+        return color;
     }
 
     public String code() {
