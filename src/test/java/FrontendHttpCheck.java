@@ -1,4 +1,5 @@
 import software.ulpgc.chess.core.model.Board;
+import software.ulpgc.chess.core.model.BotDifficulty;
 import software.ulpgc.chess.core.model.Color;
 import software.ulpgc.chess.core.model.GameEndReason;
 import software.ulpgc.chess.core.model.GameStatus;
@@ -25,7 +26,7 @@ public final class FrontendHttpCheck {
     private static final Player BLACK = new Player(UUID.randomUUID().toString(), "Segundo jugador");
     private static int checks;
 
-    static void main(String[] args) throws Exception {
+    public static void main(String[] args) throws Exception {
         URI server = URI.create(args.length == 0 ? "http://127.0.0.1:8080" : args[0]);
         try (HttpChessBackend backend = new HttpChessBackend(server)) {
             humanGame(backend);
@@ -95,7 +96,7 @@ public final class FrontendHttpCheck {
     }
 
     private static void bots(ChessBackend backend) throws Exception {
-        String code = await(backend.createBotRoom(WHITE, Color.White));
+        String code = await(backend.createBotRoom(WHITE, Color.White, BotDifficulty.Medium));
         RoomState room = await(backend.getRoom(code));
         check("Stockfish".equals(room.blackName()) && room.ready(), "Humano con blancas");
         await(backend.playBotTurn(code));
@@ -105,7 +106,7 @@ public final class FrontendHttpCheck {
         room = await(backend.getRoom(code));
         check(room.moves().size() == 2 && room.turn() == Color.White, "Respuesta de Stockfish");
 
-        code = await(backend.createBotRoom(BLACK, Color.Black));
+        code = await(backend.createBotRoom(BLACK, Color.Black, BotDifficulty.Medium));
         await(backend.playBotTurn(code));
         room = await(backend.getRoom(code));
         check("Stockfish".equals(room.whiteName()) && BLACK.name().equals(room.blackName()), "Humano con negras");

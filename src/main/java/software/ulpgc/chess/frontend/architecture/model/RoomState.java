@@ -2,6 +2,7 @@ package software.ulpgc.chess.frontend.architecture.model;
 
 import software.ulpgc.chess.core.model.Board;
 import software.ulpgc.chess.core.model.Color;
+import software.ulpgc.chess.core.model.BotDifficulty;
 import software.ulpgc.chess.core.model.GameEndReason;
 import software.ulpgc.chess.core.model.GameStatus;
 import software.ulpgc.chess.core.model.Move;
@@ -18,7 +19,8 @@ public record RoomState(
         boolean ready,
         GameStatus status,
         GameEndReason endReason,
-        Color drawOfferedBy
+        Color drawOfferedBy,
+        BotDifficulty botDifficulty
 ) {
 
     public RoomState {

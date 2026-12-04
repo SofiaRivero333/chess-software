@@ -2,6 +2,7 @@ package software.ulpgc.chess.backend.infrastructure.adapters.http;
 
 import software.ulpgc.chess.backend.architecture.model.Room;
 import software.ulpgc.chess.core.model.Color;
+import software.ulpgc.chess.core.model.BotDifficulty;
 import software.ulpgc.chess.core.model.GameEndReason;
 import software.ulpgc.chess.core.model.GameStatus;
 import software.ulpgc.chess.core.model.Piece;
@@ -21,7 +22,8 @@ public record RoomResponse(
         boolean ready,
         GameStatus status,
         GameEndReason endReason,
-        Color drawOfferedBy
+        Color drawOfferedBy,
+        BotDifficulty botDifficulty
 ) {
 
     public RoomResponse {
@@ -53,7 +55,8 @@ public record RoomResponse(
                 room.isReady(),
                 room.status(),
                 room.endReason(),
-                room.drawOfferedBy()
+                room.drawOfferedBy(),
+                room.botDifficulty()
         );
     }
 

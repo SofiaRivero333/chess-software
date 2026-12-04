@@ -30,11 +30,10 @@ import java.nio.file.Path;
 
 public final class BackendMain {
 
-    static void main(String[] args) {
+    public static void main(String[] args) {
         RoomRepository repository = new FileRoomRepository(Path.of("data", "rooms"));
         Path enginePath = Path.of(System.getProperty("stockfish.path", "tools/stockfish/stockfish.exe"));
-        int skillLevel = Integer.parseInt(System.getProperty("stockfish.level", "5"));
-        ChessEngine engine = new StockfishEngine(enginePath, skillLevel);
+        ChessEngine engine = new StockfishEngine(enginePath);
         BotTurnService botTurns = new BotTurnService(repository, engine);
         CreateBotRoomUseCase createBotRoom = new CreateBotRoomService(repository, botTurns);
         CreateRoomUseCase createRoom = new CreateRoomService(repository);

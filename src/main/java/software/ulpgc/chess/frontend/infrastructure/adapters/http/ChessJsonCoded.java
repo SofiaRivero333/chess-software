@@ -2,6 +2,7 @@ package software.ulpgc.chess.frontend.infrastructure.adapters.http;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import software.ulpgc.chess.core.model.Board;
+import software.ulpgc.chess.core.model.BotDifficulty;
 import software.ulpgc.chess.core.model.Color;
 import software.ulpgc.chess.core.model.GameEndReason;
 import software.ulpgc.chess.core.model.GameStatus;
@@ -36,11 +37,13 @@ final class ChessJsonCodec {
         List<Move> moves = new ArrayList<>();
         for (JsonNode move : history) moves.add(move(move));
         String offeredBy = optionalText(data, "drawOfferedBy");
+        String difficulty = optionalText(data, "botDifficulty");
         return new RoomState(
                 roomCode(data), text(data, "whiteName"), optionalText(data, "blackName"),
                 Color.valueOf(text(data, "turn")), new Board(pieces), moves, ready.booleanValue(),
                 GameStatus.valueOf(text(data, "status")), GameEndReason.valueOf(text(data, "endReason")),
-                offeredBy == null ? null : Color.valueOf(offeredBy)
+                offeredBy == null ? null : Color.valueOf(offeredBy),
+                difficulty == null ? null : BotDifficulty.valueOf(difficulty)
         );
     }
 

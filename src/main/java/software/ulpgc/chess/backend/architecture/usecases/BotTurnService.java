@@ -5,6 +5,7 @@ import software.ulpgc.chess.backend.architecture.ports.in.PlayBotTurnUseCase;
 import software.ulpgc.chess.backend.architecture.ports.out.ChessEngine;
 import software.ulpgc.chess.backend.architecture.ports.out.RoomRepository;
 import software.ulpgc.chess.core.model.Move;
+import software.ulpgc.chess.core.model.BotDifficulty;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -53,13 +54,15 @@ public final class BotTurnService implements PlayBotTurnUseCase {
 
     private CompletableFuture<Void> requestMove(String roomCode) {
         List<Move> history;
+        BotDifficulty difficulty;
         synchronized (repository) {
             Room room = repository.findByCode(roomCode).orElseThrow();
             if (!isBotTurn(room)) return CompletableFuture.completedFuture(null);
             history = room.moves();
+            difficulty = room.botDifficulty();
         }
 
-        return engine.chooseMove(history)
+        return engine.chooseMove(history, difficulty)
                 .thenAccept(move -> applyIfCurrent(roomCode, history, move));
     }
 

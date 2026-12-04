@@ -20,7 +20,7 @@ public final class CreateBotRoomHandler implements Handler {
         CreateBotRoomRequest request = ctx.bodyValidator(CreateBotRoomRequest.class).get();
         String code;
         try {
-            code = useCase.createBotRoom(request.user(), request.playerColor());
+            code = useCase.createBotRoom(request.user(), request.playerColor(), request.difficulty());
         } catch (IllegalArgumentException exception) {
             throw new BadRequestResponse();
         }

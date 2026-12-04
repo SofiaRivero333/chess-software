@@ -1,6 +1,7 @@
 package software.ulpgc.chess.frontend.infrastructure.adapters.http;
 
 import software.ulpgc.chess.core.model.Color;
+import software.ulpgc.chess.core.model.BotDifficulty;
 import software.ulpgc.chess.core.model.Move;
 import software.ulpgc.chess.frontend.architecture.model.Player;
 import software.ulpgc.chess.frontend.architecture.model.RoomState;
@@ -27,8 +28,9 @@ public final class HttpChessBackend implements ChessBackend, AutoCloseable {
     }
 
     @Override
-    public CompletableFuture<String> createBotRoom(Player player, Color playerColor) {
-        return http.post("rooms/bot", Map.of("user", player, "playerColor", playerColor), json::roomCode);
+    public CompletableFuture<String> createBotRoom(Player player, Color playerColor, BotDifficulty difficulty) {
+        return http.post("rooms/bot", Map.of("user", player, "playerColor", playerColor,
+                "difficulty", difficulty), json::roomCode);
     }
 
     @Override

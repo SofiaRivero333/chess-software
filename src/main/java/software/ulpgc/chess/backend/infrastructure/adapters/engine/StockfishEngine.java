@@ -2,6 +2,7 @@ package software.ulpgc.chess.backend.infrastructure.adapters.engine;
 
 import software.ulpgc.chess.backend.architecture.ports.out.ChessEngine;
 import software.ulpgc.chess.core.model.Color;
+import software.ulpgc.chess.core.model.BotDifficulty;
 import software.ulpgc.chess.core.model.Move;
 
 import java.io.BufferedReader;
@@ -23,24 +24,24 @@ public final class StockfishEngine implements ChessEngine {
 
     private static final Executor TASKS = task -> Thread.ofVirtual().start(task);
     private final Path executable;
-    private final int skillLevel;
     private final UciMoveCodec codec = new UciMoveCodec();
 
-    public StockfishEngine(Path executable, int skillLevel) {
-        if (skillLevel < 0 || skillLevel > 20) {
-            throw new IllegalArgumentException("El nivel debe estar entre 0 y 20");
-        }
+    public StockfishEngine(Path executable) {
         this.executable = executable.toAbsolutePath().normalize();
-        this.skillLevel = skillLevel;
     }
 
     @Override
-    public CompletableFuture<Move> chooseMove(List<Move> moves) {
+    public CompletableFuture<Move> chooseMove(List<Move> moves, BotDifficulty difficulty) {
         List<Move> history = List.copyOf(moves);
-        return CompletableFuture.supplyAsync(() -> search(history), TASKS);
+        int skillLevel = switch (difficulty) {
+            case Easy -> 0;
+            case Medium -> 5;
+            case Hard -> 20;
+        };
+        return CompletableFuture.supplyAsync(() -> search(history, skillLevel), TASKS);
     }
 
-    private Move search(List<Move> history) {
+    private Move search(List<Move> history, int skillLevel) {
         try {
             Process process = new ProcessBuilder(executable.toString())
                     .directory(executable.getParent().toFile())
@@ -48,7 +49,7 @@ public final class StockfishEngine implements ChessEngine {
                     .start();
             try {
                 return CompletableFuture.supplyAsync(
-                        () -> communicate(process, history), TASKS
+                        () -> communicate(process, history, skillLevel), TASKS
                 ).get(10, TimeUnit.SECONDS);
             } finally {
                 process.destroyForcibly();
@@ -63,7 +64,7 @@ public final class StockfishEngine implements ChessEngine {
         }
     }
 
-    private Move communicate(Process process, List<Move> history) {
+    private Move communicate(Process process, List<Move> history, int skillLevel) {
         try (BufferedReader output = process.inputReader(StandardCharsets.UTF_8);
              BufferedWriter input = process.outputWriter(StandardCharsets.UTF_8)) {
             send(input, "uci");

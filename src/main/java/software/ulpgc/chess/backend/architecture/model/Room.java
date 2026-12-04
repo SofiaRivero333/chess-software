@@ -2,6 +2,7 @@ package software.ulpgc.chess.backend.architecture.model;
 
 import software.ulpgc.chess.core.domain.Game;
 import software.ulpgc.chess.core.model.Board;
+import software.ulpgc.chess.core.model.BotDifficulty;
 import software.ulpgc.chess.core.model.Color;
 import software.ulpgc.chess.core.model.GameEndReason;
 import software.ulpgc.chess.core.model.GameStatus;
@@ -16,8 +17,9 @@ public final class Room {
     private User black;
     private final Game game;
     private final Color botColor;
+    private final BotDifficulty botDifficulty;
 
-    private Room(String code, User white, Game game, Color botColor) {
+    private Room(String code, User white, Game game, Color botColor, BotDifficulty botDifficulty) {
         if (code == null || code.isBlank() || white == null || game == null)
             throw new IllegalArgumentException("Datos de sala incompletos");
 
@@ -25,28 +27,33 @@ public final class Room {
         this.white = white;
         this.game = game;
         this.botColor = botColor;
+        if (botColor == null && botDifficulty != null)
+            throw new IllegalArgumentException("La dificultad requiere un bot");
+        this.botDifficulty = botColor == null ? null
+                : botDifficulty == null ? BotDifficulty.Medium : botDifficulty;
     }
 
     public static Room create(String code, User creator) {
-        return new Room(code, creator, new Game(), null);
+        return new Room(code, creator, new Game(), null, null);
     }
 
-    public static Room createWithBot(String code, User creator, User bot, Color playerColor) {
+    public static Room createWithBot(String code, User creator, User bot, Color playerColor, BotDifficulty difficulty) {
         if (playerColor == null) throw new IllegalArgumentException("Color obligatorio");
+        if (difficulty == null) throw new IllegalArgumentException("Dificultad obligatoria");
 
         User white = playerColor == Color.White ? creator : bot;
         User black = playerColor == Color.Black ? creator : bot;
-        Room room = new Room(code, white, new Game(), playerColor.opposite());
+        Room room = new Room(code, white, new Game(), playerColor.opposite(), difficulty);
         room.join(black);
         return room;
     }
 
     public static Room restore(String code, User white, User black, Game game) {
-        return restore(code, white, black, game, null);
+        return restore(code, white, black, game, null, null);
     }
 
-    public static Room restore(String code, User white, User black, Game game, Color botColor) {
-        Room room = new Room(code, white, game, botColor);
+    public static Room restore(String code, User white, User black, Game game, Color botColor, BotDifficulty difficulty) {
+        Room room = new Room(code, white, game, botColor, difficulty);
         if (black != null) {
             room.join(black);
         } else if (botColor != null || !game.moves().isEmpty() || game.isFinished()) {
@@ -121,6 +128,10 @@ public final class Room {
 
     public Color botColor() {
         return botColor;
+    }
+
+    public BotDifficulty botDifficulty() {
+        return botDifficulty;
     }
 
     public boolean isReady() {

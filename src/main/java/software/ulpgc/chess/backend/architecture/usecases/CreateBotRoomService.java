@@ -5,6 +5,7 @@ import software.ulpgc.chess.backend.architecture.model.User;
 import software.ulpgc.chess.backend.architecture.ports.in.CreateBotRoomUseCase;
 import software.ulpgc.chess.backend.architecture.ports.out.RoomRepository;
 import software.ulpgc.chess.core.model.Color;
+import software.ulpgc.chess.core.model.BotDifficulty;
 
 import java.util.UUID;
 
@@ -19,10 +20,10 @@ public final class CreateBotRoomService implements CreateBotRoomUseCase {
     }
 
     @Override
-    public String createBotRoom(User creator, Color playerColor) {
+    public String createBotRoom(User creator, Color playerColor, BotDifficulty difficulty) {
         User bot = new User(UUID.randomUUID().toString(), "Stockfish");
         Room room = Room.createWithBot(
-                UUID.randomUUID().toString(), creator, bot, playerColor
+                UUID.randomUUID().toString(), creator, bot, playerColor, difficulty
         );
         repository.save(room);
         botTurns.startIfNeeded(room.code());
