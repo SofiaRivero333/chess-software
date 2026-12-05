@@ -22,10 +22,13 @@ public final class CreateBotRoomService implements CreateBotRoomUseCase {
     @Override
     public String createBotRoom(User creator, Color playerColor, BotDifficulty difficulty) {
         User bot = new User(UUID.randomUUID().toString(), "Stockfish");
-        Room room = Room.createWithBot(
-                UUID.randomUUID().toString(), creator, bot, playerColor, difficulty
-        );
-        repository.save(room);
+        Room room;
+        synchronized (repository) {
+            room = Room.createWithBot(
+                    RoomCodeGenerator.generate(repository), creator, bot, playerColor, difficulty
+            );
+            repository.save(room);
+        }
         botTurns.startIfNeeded(room.code());
         return room.code();
     }

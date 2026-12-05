@@ -1,11 +1,9 @@
 package software.ulpgc.chess.backend.architecture.usecases;
 
-import software.ulpgc.chess.backend.architecture.model.Room;
-import software.ulpgc.chess.backend.architecture.model.User;
 import software.ulpgc.chess.backend.architecture.ports.in.CreateRoomUseCase;
 import software.ulpgc.chess.backend.architecture.ports.out.RoomRepository;
-
-import java.util.UUID;
+import software.ulpgc.chess.backend.architecture.model.Room;
+import software.ulpgc.chess.backend.architecture.model.User;
 
 public final class CreateRoomService implements CreateRoomUseCase {
 
@@ -17,10 +15,10 @@ public final class CreateRoomService implements CreateRoomUseCase {
 
     @Override
     public String createRoom(User creator) {
-        Room room = Room.create(UUID.randomUUID().toString(), creator);
-
-        repository.save(room);
-
-        return room.code();
+        synchronized (repository) {
+            Room room = Room.create(RoomCodeGenerator.generate(repository), creator);
+            repository.save(room);
+            return room.code();
+        }
     }
 }

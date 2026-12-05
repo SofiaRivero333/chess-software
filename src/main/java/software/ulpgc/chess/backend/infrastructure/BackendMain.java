@@ -30,7 +30,7 @@ import java.nio.file.Path;
 
 public final class BackendMain {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         RoomRepository repository = new FileRoomRepository(Path.of("data", "rooms"));
         Path enginePath = Path.of(System.getProperty("stockfish.path", "tools/stockfish/stockfish.exe"));
         ChessEngine engine = new StockfishEngine(enginePath);
