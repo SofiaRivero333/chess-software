@@ -1,6 +1,7 @@
 package software.ulpgc.chess.backend.infrastructure.adapters.http;
 
 import software.ulpgc.chess.backend.architecture.model.Room;
+import software.ulpgc.chess.core.domain.AlgebraicNotation;
 import software.ulpgc.chess.core.model.Color;
 import software.ulpgc.chess.core.model.BotDifficulty;
 import software.ulpgc.chess.core.model.GameEndReason;
@@ -23,17 +24,21 @@ public record RoomResponse(
         GameStatus status,
         GameEndReason endReason,
         Color drawOfferedBy,
-        BotDifficulty botDifficulty
+        BotDifficulty botDifficulty,
+        List<String> notation
 ) {
 
     public RoomResponse {
         pieces = Map.copyOf(pieces);
         moves = List.copyOf(moves);
+        notation = List.copyOf(notation);
     }
 
     public static RoomResponse from(Room room) {
         Map<String, Piece> pieces = new HashMap<>();
-        for (Map.Entry<Square, Piece> entry : room.board().pieces().entrySet()) {
+
+        for (Map.Entry<Square, Piece> entry
+                : room.board().pieces().entrySet()) {
             pieces.put(coordinate(entry.getKey()), entry.getValue());
         }
 
@@ -56,7 +61,8 @@ public record RoomResponse(
                 room.status(),
                 room.endReason(),
                 room.drawOfferedBy(),
-                room.botDifficulty()
+                room.botDifficulty(),
+                new AlgebraicNotation().history(room.moves())
         );
     }
 
