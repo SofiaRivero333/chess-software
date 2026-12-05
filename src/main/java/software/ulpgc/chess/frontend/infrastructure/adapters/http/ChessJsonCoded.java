@@ -38,12 +38,22 @@ final class ChessJsonCodec {
         for (JsonNode move : history) moves.add(move(move));
         String offeredBy = optionalText(data, "drawOfferedBy");
         String difficulty = optionalText(data, "botDifficulty");
+        JsonNode algebraic = data.get("notation");
+        List<String> notation = new ArrayList<>();
+        if (algebraic != null && algebraic.isArray()) {
+            for (JsonNode text : algebraic) {
+                if (!text.isTextual() || text.textValue().isBlank()) throw new IllegalArgumentException("Notación no válida");
+                notation.add(text.textValue());
+            }
+        } else if (!moves.isEmpty() || algebraic != null) {
+            throw new IllegalArgumentException("Falta el historial algebraico del servidor");
+        }
         return new RoomState(
                 roomCode(data), text(data, "whiteName"), optionalText(data, "blackName"),
                 Color.valueOf(text(data, "turn")), new Board(pieces), moves, ready.booleanValue(),
                 GameStatus.valueOf(text(data, "status")), GameEndReason.valueOf(text(data, "endReason")),
                 offeredBy == null ? null : Color.valueOf(offeredBy),
-                difficulty == null ? null : BotDifficulty.valueOf(difficulty)
+                difficulty == null ? null : BotDifficulty.valueOf(difficulty), notation
         );
     }
 

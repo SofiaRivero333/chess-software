@@ -20,10 +20,13 @@ public record RoomState(
         GameStatus status,
         GameEndReason endReason,
         Color drawOfferedBy,
-        BotDifficulty botDifficulty
+        BotDifficulty botDifficulty,
+        List<String> notation
 ) {
 
     public RoomState {
         moves = List.copyOf(moves);
+        notation = List.copyOf(notation);
+        if (notation.size() != moves.size()) throw new IllegalArgumentException("Historial algebraico incompleto");
     }
 }
