@@ -24,7 +24,7 @@ import java.util.prefs.Preferences;
 
 public final class FrontendMain {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         SwingUtilities.invokeLater(FrontendMain::open);
     }
 
