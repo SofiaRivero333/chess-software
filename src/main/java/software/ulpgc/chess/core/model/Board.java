@@ -1,17 +1,14 @@
 package software.ulpgc.chess.core.model;
 
 import java.util.Map;
-import java.util.Objects;
 
 import static software.ulpgc.chess.core.model.Piece.*;
 import static software.ulpgc.chess.core.model.Square.at;
 
-public final class Board {
+public record Board(Map<Square, Piece> pieces) {
 
-    private final Map<Square, Piece> pieces;
-
-    public Board(Map<Square, Piece> pieces) {
-        this.pieces = Map.copyOf(pieces);
+    public Board {
+        pieces = Map.copyOf(pieces);
     }
 
     public static Board initial() {
@@ -20,9 +17,6 @@ public final class Board {
 
     public Piece pieceAt(Square square) {
         return pieces.get(square);
-    }
-    public Map<Square, Piece> pieces() {
-        return pieces;
     }
 
     private static Map<Square, Piece> initialMap() {
@@ -63,18 +57,5 @@ public final class Board {
                 Map.entry(at("g8"), BlackKnight),
                 Map.entry(at("h8"), BlackRook)
         );
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == this) return true;
-        if (obj == null || obj.getClass() != getClass()) return false;
-        Board other = (Board) obj;
-        return pieces.equals(other.pieces);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(pieces);
     }
 }
